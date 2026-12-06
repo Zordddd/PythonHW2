@@ -55,7 +55,8 @@ def create_product(db: Session, data: dict):
 
 def update_product(db: Session, obj: Product, data: dict):
     for key, value in data.items():
-        setattr(obj, key, value)
+        if value is not None:
+            setattr(obj, key, value)
     db.commit()
     db.refresh(obj)
     return obj
