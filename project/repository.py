@@ -22,7 +22,8 @@ def create_user(db: Session, data: dict):
 
 def update_user(db: Session, obj: User, data: dict):
     for key, value in data.items():
-        setattr(obj, key, value)
+        if value is not None:
+            setattr(obj, key, value)
     db.commit()
     db.refresh(obj)
     return obj
@@ -83,9 +84,9 @@ def create_order(db: Session, user_id: int, items: list[dict]):
 
 
 def update_order(db: Session, obj: Order, data: dict):
-    if "user_id" in data:
+    if data.get("user_id") is not None:
         obj.user_id = data["user_id"]
-    if "items" in data:
+    if data.get("items") is not None:
         obj.items = [OrderItem(**item) for item in data["items"]]
     db.commit()
     return get_order(db, obj.id)
